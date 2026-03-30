@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:Arial;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle at 30% 30%, rgba(0,0,0,0.2), transparent 50%),
+radial-gradient(circle at 70% 70%, rgba(0,0,0,0.15), transparent 50%),
+#8B0000;
+color:black; /* الكتابة كلها أسود */
+}
+
+/* القلوب */
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:#900;
+transform:rotate(-45deg);
+top:-50px;
+animation:fall linear infinite;
+opacity:0.9;
+}
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:#900;
+border-radius:50%;
+}
+.heart::before{top:-10px;left:0;}
+.heart::after{left:10px;top:0;}
+@keyframes fall{
+0%{top:-50px;opacity:1;}
+100%{top:100vh;opacity:0;}
+}
+
+/* القالب الكبير */
+#passwordContainer,
+#mainContent{
+background:rgba(255,255,255,0.15);
+width:360px;
+height:600px;
+border-radius:40px;
+backdrop-filter:blur(10px);
+padding:20px;
+box-sizing:border-box;
+display:flex;
+flex-direction:column;
+align-items:center;
+color:black; /* الكتابة كلها أسود */
+overflow-y:auto;
+}
+
+/* القوالب الصغيرة */
+.smallBox{
+width:100%;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+padding:10px;
+margin-top:10px;
+text-align:center;
+color:black; /* الكتابة كلها أسود */
+}
+
+/* مربعات العداد */
+.timerGrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+.timeBox{
+background:rgba(255,255,255,0.08);
+border-radius:10px;
+padding:8px;
+}
+.timeNumber{font-size:16px;font-weight:bold;}
+.timeLabel{font-size:11px;opacity:0.8;}
+
+/* مشغل الموسيقى */
+.musicHeader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.songTitle{font-size:14px;}
+.songSub{color:red;font-size:12px;}
+.playBtn{
+width:30px;height:30px;
+background:rgba(255,255,255,0.2);
+border-radius:6px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+#progress{width:100%;margin-top:6px;}
+.musicBottom{display:flex;justify-content:space-between;align-items:center;margin-top:5px;}
+.volumeBox button{
+background:rgba(255,255,255,0.2);
+border:none;
+color:black; /* الكتابة أسود */
+padding:3px 6px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* النص بين القالب الثاني والثالث */
+.loveBetween{
+font-size:20px;
+font-weight:bold;
+text-align:center;
+color:black;
+padding:10px;
+font-family:cursive;
+}
+
+/* القوالب 3 إلى 7 صور مربعة + نص */
+.photoBox{
+width:100%;
+padding:0;
+border-radius:15px;
+margin-top:20px;
+}
+.photoBox img{
+width:100%;
+aspect-ratio:1/1; /* مربع */
+border-radius:15px;
+display:block;
+margin-bottom:5px;
+}
+.photoBox p{
+font-size:14px;
+margin:0;
+padding:5px;
+background:rgba(255,255,255,0.2);
+border-radius:10px;
+text-align:center;
+color:black; /* الكتابة أسود */
+}
+
+/* زر الرسالة الأخيرة */
+#finalBtn{
+width:80%;
+padding:12px;
+background:#ff7f7f; /* وردي فاتح */
+border:none;
+border-radius:15px;
+color:black; /* الكتابة أسود */
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+font-size:16px;
+}
+
+/* قالب الرسالة */
+#messageBox{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:300px;
+background:#8B0000;
+border-radius:20px;
+padding:15px;
+box-sizing:border-box;
+color:black; /* الكتابة أسود */
+z-index:1000;
+flex-direction:column;
+}
+#messageBoxHeader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+#messageBoxHeader h3{
+margin:0;
+font-size:16px;
+color:white;
+}
+#messageBoxHeader button{
+background:transparent;
+border:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+#messageBox hr{
+border:0.5px solid #fff;
+margin:5px 0;
+}
+#messageBoxContent{
+margin-top:5px;
+font-size:14px;
+line-height:1.4;
+color:#ffb6b6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="passwordContainer">
+<h1>AZ 7ASH TA DKAM  </h1>
+<h1>{KAVIN}</H1>
+<h3>TO YA BARHAVI R7A MN ❤️</h3>
+<h5> PASSWORD TAREX AWL DITNA MAYA </h5> 
+<input type="password" id="passwordInput" placeholder="password">
+<button onclick="checkPassword()">daxl ba</button>
+</div>
+
+<div id="mainContent" style="display:none">
+<h2>DASPEKA CHIROKA MA ❤️😍</h2>
+
+<!-- القالب 1 العداد -->
+<div class="smallBox">
+<div class="timerGrid">
+<div class="timeBox"><div id="years" class="timeNumber">0</div><div class="timeLabel">سنة</div></div>
+<div class="timeBox"><div id="months" class="timeNumber">0</div><div class="timeLabel">شهر</div></div>
+<div class="timeBox"><div id="days" class="timeNumber">0</div><div class="timeLabel">يوم</div></div>
+<div class="timeBox"><div id="hours" class="timeNumber">0</div><div class="timeLabel">ساعة</div></div>
+<div class="timeBox"><div id="minutes" class="timeNumber">0</div><div class="timeLabel">دقيقة</div></div>
+<div class="timeBox"><div id="seconds" class="timeNumber">0</div><div class="timeLabel">ثانية</div></div>
+</div>
+</div>
+
+<!-- القالب 2 مشغل اغنية -->
+<div class="smallBox">
+<div class="musicHeader">
+<div class="playBtn" onclick="toggleMusic()">▶</div>
+<div class="songTitle">🎵 BLIND IBRAHIM  { HAJARI }<div class="songSub"> 7ASH TA DKAM ❤️😍</div></div>
+</div>
+<input type="range" id="progress" value="0">
+<div class="musicBottom">
+<div></div>
+<div class="volumeBox">
+<button onclick="volumeDown()">-</button>🔊<button onclick="volumeUp()">+</button>
+</div>
+</div>
+<audio id="song">
+<source src="a.mpeg" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- النص بين القالب الثاني والثالث -->
+<div class="loveBetween">
+7ASH TA D KAM B TNE 💗
+</div>
+
+<!-- القوالب 3 إلى 7 مربعة -->
+<div class="smallBox photoBox">
+<img src="b.jpg" alt="وصف الصورة" width="100"height="300">
+
+<p>أجمل عيون</p>
+</div>
+
+<div class="smallBox photoBox">
+<img src="c.jpeg" width="100"height="300">
+<p>ابتسامتك</p>
+</div>
+
+<div class="smallBox photoBox">
+<img src="d.jpeg" width="100"height="300">
+<p>لحظاتنا</p>
+</div>
+
+<div class="smallBox photoBox">
+<img src="e.jpeg" width="100"height="300">
+<p>ذكرياتنا</p>
+</div>
+
+<div class="smallBox photoBox">
+<img src="f.jpeg" width="100"height="300">
+<p>حبنا</p>
+</div>
+
+<!-- زر الرسالة الأخيرة -->
+<button id="finalBtn" onclick="showMessage()">💌 رسالتك الأخيرة</button>
+
+<!-- قالب الرسالة -->
+<div id="messageBox">
+<div id="messageBoxHeader">
+<h3>رسالة 💖</h3>
+<button onclick="closeMessage()">✖</button>
+</div>
+<hr>
+<div id="messageBoxContent">
+أحبك من كل قلبي، وأتمنى أن نكون دائماً معاً ❤️
+<hr>❤️ 7ASH TA DKAM JDLE XO , DAXAZ D KAM HAME DAMA D GAK MIN BE 
+</div>
+</div>
+
+<script>
+const correctPassword="27-5-2025";
+const startDate=new Date("2025-05-27T00:00:00");
+
+function checkPassword(){
+const input=document.getElementById("passwordInput").value;
+if(input===correctPassword){
+document.getElementById("passwordContainer").style.display="none";
+document.getElementById("mainContent").style.display="flex";
+startTimer();
+}else{alert("كلمة السر خاطئة");}
+}
+
+/* العداد */
+function startTimer(){
+setInterval(()=>{
+const now=new Date();
+let diff=now-startDate;
+const years=Math.floor(diff/(1000*60*60*24*365));
+diff-=years*(1000*60*60*24*365);
+const months=Math.floor(diff/(1000*60*60*24*30));
+diff-=months*(1000*60*60*24*30);
+const days=Math.floor(diff/(1000*60*60*24));
+diff-=days*(1000*60*60*24);
+const hours=Math.floor(diff/(1000*60*60));
+diff-=hours*(1000*60*60);
+const minutes=Math.floor(diff/(1000*60));
+diff-=minutes*(1000*60);
+const seconds=Math.floor(diff/1000);
+document.getElementById("years").innerText=years;
+document.getElementById("months").innerText=months;
+document.getElementById("days").innerText=days;
+document.getElementById("hours").innerText=hours;
+document.getElementById("minutes").innerText=minutes;
+document.getElementById("seconds").innerText=seconds;
+},1000);
+}
+
+/* الموسيقى */
+const song=document.getElementById("song");
+const progress=document.getElementById("progress");
+function toggleMusic(){if(song.paused){song.play();}else{song.pause();}}
+song.addEventListener("timeupdate",()=>{progress.value=(song.currentTime/song.duration)*100;});
+progress.oninput=function(){song.currentTime=(progress.value/100)*song.duration;}
+function volumeUp(){if(song.volume<1){song.volume+=0.1;}}
+function volumeDown(){if(song.volume>0){song.volume-=0.1;}}
+
+/* القلوب */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.animationDuration=(3+Math.random()*2)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,300);
+
+/* الرسالة الأخيرة */
+function showMessage(){
+document.getElementById("messageBox").style.display="flex";
+}
+function closeMessage(){
+document.getElementById("messageBox").style.display="none";
+}
+</script>
+
+</body>
+</html>
